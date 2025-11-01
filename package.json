@@ -1,0 +1,92 @@
+{
+  "name": "unified-ai-extension",
+  "displayName": "Unified AI Assistant",
+  "description": "Self-contained AI extension with BigDaddyG and Rawrz capabilities - no external dependencies",
+  "version": "1.0.0",
+  "publisher": "UnifiedAI",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onCommand:unifiedAI.chat",
+    "onCommand:unifiedAI.learnContext",
+    "onCommand:unifiedAI.clearContext"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "unifiedAI.chat",
+        "title": "Unified AI Chat",
+        "category": "Unified AI"
+      },
+      {
+        "command": "unifiedAI.learnContext",
+        "title": "Learn Project Context",
+        "category": "Unified AI"
+      },
+      {
+        "command": "unifiedAI.clearContext",
+        "title": "Clear AI Context",
+        "category": "Unified AI"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "unifiedAI.chat",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "unifiedAI.learnContext",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Unified AI",
+      "properties": {
+        "unifiedAI.model": {
+          "type": "string",
+          "default": "local-gpt",
+          "description": "AI model to use (local-gpt, claude-instant, gpt-3.5-turbo)"
+        },
+        "unifiedAI.maxContextSize": {
+          "type": "number",
+          "default": 10000,
+          "description": "Maximum context size for learning"
+        },
+        "unifiedAI.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/$RECYCLE.BIN/**",
+            "**/System Volume Information/**"
+          ],
+          "description": "File patterns to exclude from context learning"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
